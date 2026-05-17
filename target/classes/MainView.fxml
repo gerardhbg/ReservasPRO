@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="720.0" prefWidth="1100.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="top-bar">
+         <children>
+            <Label text="Sistema de Reservas" styleClass="app-title">
+               <font><Font size="24.0" /></font>
+            </Label>
+         </children>
+         <padding><Insets bottom="14.0" left="18.0" right="18.0" top="14.0" /></padding>
+      </HBox>
+   </top>
+   <left>
+      <VBox prefWidth="220.0" spacing="10.0" styleClass="side-menu">
+         <padding><Insets bottom="16.0" left="14.0" right="14.0" top="16.0" /></padding>
+         <children>
+            <Button fx:id="btnDashboard" maxWidth="Infinity" onAction="#showDashboard" text="Inicio" />
+            <Button fx:id="btnReservas" maxWidth="Infinity" onAction="#showReservas" text="Reservas" />
+            <Button fx:id="btnUsuarios" maxWidth="Infinity" onAction="#showUsuarios" text="Usuarios" />
+            <Button fx:id="btnRecursos" maxWidth="Infinity" onAction="#showRecursos" text="Espacios / Recursos" />
+            <Separator />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      <AnchorPane fx:id="contentPane" styleClass="content-pane">
+         <children>
+            <VBox spacing="16.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+               <children>
+                  <Label fx:id="titleLabel" text="Inicio" styleClass="section-title" />
+                  <HBox spacing="10.0">
+                     <children>
+                        <TextField fx:id="searchField" promptText="Buscar registros..." HBox.hgrow="ALWAYS" />
+                        <Button onAction="#buscar" text="Buscar" />
+                        <Button onAction="#nuevo" text="Nuevo" styleClass="primary-button" />
+                        <Button onAction="#editar" text="Editar" />
+                        <Button onAction="#eliminar" text="Eliminar" styleClass="danger-button" />
+                     </children>
+                  </HBox>
+                  <TableView fx:id="mainTable" VBox.vgrow="ALWAYS">
+                    <columns>
+                      <TableColumn fx:id="colId" prefWidth="80.0" text="ID" />
+                      <TableColumn fx:id="colNombre" prefWidth="230.0" text="Nombre" />
+                      <TableColumn fx:id="colDetalle" prefWidth="350.0" text="Detalle" />
+                      <TableColumn fx:id="colEstado" prefWidth="150.0" text="Estado" />
+                    </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>
